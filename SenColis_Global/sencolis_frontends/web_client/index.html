@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SenColis Client</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <strong>SenColis</strong>
+    <nav>
+      <a href="#create">Expedier</a>
+      <a href="#track">Suivre</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Livraison relais au Senegal</p>
+        <h1>Creer, payer et suivre un colis en quelques minutes.</h1>
+        <p>Un parcours leger pour les expediteurs, relie a l'API Django SenColis.</p>
+      </div>
+      <div class="price-box">
+        <span>Estimation</span>
+        <strong id="estimate">1 500 XOF</strong>
+        <small>Base + poids + valeur declaree</small>
+      </div>
+    </section>
+
+    <section class="grid" id="create">
+      <div class="panel account-panel">
+        <div>
+          <h2>Mon compte</h2>
+          <p id="account-status">Connectez-vous pour expedier un colis.</p>
+          <p class="hint">Demo: client@sencolis.test / Passer123!</p>
+        </div>
+
+        <form id="login-form" class="mini-form">
+          <h3>Connexion</h3>
+          <label>Email <input name="email" type="email" required autocomplete="email"></label>
+          <label>Mot de passe <input name="password" type="password" required autocomplete="current-password"></label>
+          <button type="submit">Se connecter</button>
+        </form>
+
+        <form id="register-form" class="mini-form">
+          <h3>Inscription</h3>
+          <label>Nom complet <input name="full_name" required autocomplete="name"></label>
+          <label>Email <input name="email" type="email" required autocomplete="email"></label>
+          <label>Telephone <input name="phone" required autocomplete="tel" placeholder="+221..."></label>
+          <label>Mot de passe <input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+          <button type="submit">Creer mon compte</button>
+        </form>
+      </div>
+
+      <form id="parcel-form" class="panel">
+        <h2>Nouveau colis</h2>
+        <fieldset>
+          <legend>Destinataire</legend>
+          <label>Nom complet <input name="recipient_full_name" required></label>
+          <label>Telephone <input name="recipient_phone" required placeholder="+221..."></label>
+          <label>Email <input name="recipient_email" type="email" required></label>
+        </fieldset>
+        <label>Type
+          <select name="type">
+            <option>STANDARD</option>
+            <option>FRAGILE</option>
+            <option>DOCUMENT</option>
+          </select>
+        </label>
+        <label>Poids kg <input id="weight" name="weight" type="number" step="0.1" min="0.1" value="1" required></label>
+        <label>Valeur XOF <input id="value" name="value" type="number" min="0" value="0"></label>
+        <label>Description <textarea name="description" rows="3"></textarea></label>
+        <button type="submit">Creer le colis</button>
+        <button type="button" id="pay-button" disabled>Paiement Wave / Orange Money</button>
+        <p id="create-result" class="result"></p>
+      </form>
+
+      <form id="track-form" class="panel">
+        <h2>Suivi</h2>
+        <label>Numero de tracking <input name="tracking" placeholder="SC..." required></label>
+        <button type="submit">Verifier le statut</button>
+        <div id="tracking-card" class="tracking-card"></div>
+      </form>
+    </section>
+  </main>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

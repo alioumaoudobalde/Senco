@@ -1,0 +1,12 @@
+# Python / Django
+sencolis_backend/venv/
+sencolis_backend/__pycache__/
+*.pyc
+db.sqlite3
+.env
+media/
+static/
+
+# Fichiers OS
+.DS_Store
+Thumbs.db

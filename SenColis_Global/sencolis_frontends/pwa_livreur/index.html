@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f5f8b">
+  <title>SenColis Livreur</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <strong>SenColis Livreur</strong>
+    <button id="locate">Localiser</button>
+  </header>
+
+  <main>
+    <section class="panel">
+      <p class="hint">Demo: livreur@sencolis.test / Passer123!</p>
+      <label>Email <input id="email" type="email" autocomplete="email" value="livreur@sencolis.test"></label>
+      <label>Mot de passe <input id="password" type="password" autocomplete="current-password" value="Passer123!"></label>
+      <button id="login">Connexion</button>
+      <button id="load">Charger mes missions</button>
+      <p id="position"></p>
+    </section>
+
+    <section id="missions" class="missions"></section>
+    <p id="message"></p>
+  </main>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

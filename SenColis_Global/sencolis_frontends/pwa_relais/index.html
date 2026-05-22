@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e7c57">
+  <title>SenColis Relais</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <strong>Relais SenColis</strong>
+    <span id="network">Online</span>
+  </header>
+
+  <main>
+    <section class="panel auth">
+      <p class="hint">Demo: relais@sencolis.test / Passer123! puis relais ID 1</p>
+      <label>Email <input id="email" type="email" autocomplete="email" value="relais@sencolis.test"></label>
+      <label>Mot de passe <input id="password" type="password" autocomplete="current-password" value="Passer123!"></label>
+      <button id="login">Connexion</button>
+      <label>ID relais <input id="relay-id" type="number" placeholder="Ex: 1"></label>
+    </section>
+
+    <section class="scanner">
+      <video id="camera" playsinline muted></video>
+      <div class="scan-actions">
+        <button id="start-scan">Camera</button>
+        <input id="tracking" placeholder="SC... ou scan QR">
+      </div>
+    </section>
+
+    <section class="actions">
+      <button data-action="deposit">Valider depot</button>
+      <button data-action="arrive">Arrivee relais final</button>
+      <label>PIN retrait <input id="pin" inputmode="numeric" maxlength="8"></label>
+      <button data-action="deliver">Livrer avec PIN</button>
+    </section>
+
+    <section class="panel">
+      <h1>Commissions</h1>
+      <p class="amount" id="commission-total">0 XOF</p>
+      <div id="commission-list"></div>
+    </section>
+
+    <p id="message" role="status"></p>
+  </main>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+:root {
+  --brand: #0e7c57;
+  --ink: #18211c;
+  --muted: #68756d;
+  --line: #dce7df;
+  --bg: #f5faf7;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); }
+header { display: flex; justify-content: space-between; align-items: center; padding: 16px; background: var(--brand); color: white; }
+main { max-width: 720px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
+.panel, .actions, .scanner { background: white; border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+.auth { display: grid; grid-template-columns: 1fr 1fr 120px 120px; gap: 12px; align-items: end; }
+label { display: grid; gap: 6px; color: var(--muted); font-weight: 700; font-size: 13px; }
+input { border: 1px solid var(--line); border-radius: 6px; padding: 12px; font: inherit; width: 100%; }
+button { border: 0; border-radius: 6px; background: var(--brand); color: white; padding: 13px 14px; font-weight: 800; }
+video { width: 100%; aspect-ratio: 16 / 9; background: #101714; border-radius: 6px; object-fit: cover; }
+.scan-actions { display: grid; grid-template-columns: 110px 1fr; gap: 10px; margin-top: 10px; }
+.actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+h1 { margin: 0 0 8px; font-size: 22px; }
+.amount { font-size: 34px; margin: 0; color: var(--brand); font-weight: 900; }
+.commission-item { border-top: 1px solid var(--line); padding: 10px 0; color: var(--muted); }
+#message { min-height: 22px; color: var(--muted); font-weight: 700; }
+.hint { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 13px; font-weight: 700; }
+@media (max-width: 620px) {
+  .auth, .actions, .scan-actions { grid-template-columns: 1fr; }
+}
