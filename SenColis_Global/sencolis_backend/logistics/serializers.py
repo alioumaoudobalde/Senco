@@ -15,10 +15,11 @@ class RoleSerializer(serializers.ModelSerializer):
 
 class UserSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True, required=False)
+    role_name = serializers.CharField(source="role.name", read_only=True)
 
     class Meta:
         model = User
-        fields = ["id", "full_name", "email", "phone", "password", "role", "status", "created_at"]
+        fields = ["id", "full_name", "email", "phone", "password", "role", "role_name", "status", "created_at"]
         read_only_fields = ["id", "created_at"]
 
     def create(self, validated_data):
@@ -181,5 +182,5 @@ class TrackingSerializer(serializers.Serializer):
 
 class PinDeliverySerializer(serializers.Serializer):
     tracking_number = serializers.CharField()
-    relay_id = serializers.IntegerField()
+    relay_id = serializers.IntegerField(required=False)
     pin = serializers.CharField(min_length=4, max_length=8)

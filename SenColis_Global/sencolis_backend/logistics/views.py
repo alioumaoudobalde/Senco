@@ -208,7 +208,11 @@ class DeliverWithPinView(APIView):
         serializer = PinDeliverySerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         parcel = Parcel.objects.get(tracking_number=serializer.validated_data["tracking_number"])
-        relay = RelayPoint.objects.get(id=serializer.validated_data["relay_id"])
+        relay_id = serializer.validated_data.get("relay_id")
+        if relay_id:
+            relay = RelayPoint.objects.get(id=relay_id)
+        else:
+            relay = get_object_or_404(RelayPoint, owner=request.user, status=RelayPoint.Status.ACTIVE)
         deliver_with_pin(parcel, relay, serializer.validated_data["pin"])
         return Response(ParcelSerializer(parcel).data)
 
