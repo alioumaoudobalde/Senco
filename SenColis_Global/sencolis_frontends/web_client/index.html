@@ -3,86 +3,166 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SenColis Client</title>
+  <meta name="theme-color" content="#0046ad">
+  <meta name="description" content="Plateforme de livraison de colis au Sénégal avec suivi en temps réel">
+  <title>SenColis - Livraison de Colis Relais</title>
+  <link rel="icon" href="../shared/assets/logo.svg" type="image/svg+xml">
+  <!-- Design System -->
+  <link rel="stylesheet" href="../shared/styles/tokens.css">
+  <link rel="stylesheet" href="../shared/styles/base.css">
+  <link rel="stylesheet" href="../shared/styles/components.css">
+  <!-- App Styles -->
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
-    <strong>SenColis</strong>
-    <nav>
-      <a href="#create">Expedier</a>
-      <a href="#track">Suivre</a>
+    <a class="brand" href="#home" data-route="home">
+      <span class="brand-mark">SC</span>
+      <span>SenColis</span>
+    </a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#home" data-route="home">Accueil</a>
+      <a href="#tracking" data-route="tracking">Suivi</a>
+      <a href="#dashboard" data-route="dashboard" data-auth-link hidden>Espace</a>
     </nav>
+    <div class="nav-actions">
+      <button class="ghost" id="open-login" type="button">Connexion</button>
+      <button id="open-register" type="button">Créer un compte</button>
+      <button class="ghost" id="logout" type="button" hidden>Déconnexion</button>
+    </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div>
-        <p class="eyebrow">Livraison relais au Senegal</p>
-        <h1>Creer, payer et suivre un colis en quelques minutes.</h1>
-        <p>Un parcours leger pour les expediteurs, relie a l'API Django SenColis.</p>
+    <section class="page landing" data-page="home">
+      <div class="hero-copy">
+        <p class="eyebrow">Livraison relais au Sénégal</p>
+        <h1>Envoyez vos colis avec un suivi clair du dépôt à la livraison.</h1>
+        <p>SenColis connecte clients, points relais et livreurs dans une expérience simple, rapide et mobile.</p>
+        <div class="hero-actions">
+          <button data-route="auth-register" type="button">Commencer</button>
+          <button class="ghost" data-route="tracking" type="button">Suivre un colis</button>
+        </div>
       </div>
-      <div class="price-box">
-        <span>Estimation</span>
-        <strong id="estimate">1 500 XOF</strong>
-        <small>Base + poids + valeur declaree</small>
+      <div class="hero-visual" aria-label="Aperçu SenColis">
+        <div class="route-map">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="delivery-card">
+          <small>Colis en cours</small>
+          <strong>SC-4829-DK</strong>
+          <p>Dakar Plateau → Thiès</p>
+        </div>
       </div>
     </section>
 
-    <section class="grid" id="create">
-      <div class="panel account-panel">
-        <div>
-          <h2>Mon compte</h2>
-          <p id="account-status">Connectez-vous pour expedier un colis.</p>
-          <p class="hint">Demo: client@sencolis.test / Passer123!</p>
-        </div>
-
-        <form id="login-form" class="mini-form">
-          <h3>Connexion</h3>
+    <section class="page split" data-page="auth" hidden>
+      <div class="auth-copy">
+        <p class="eyebrow">Espace sécurisé</p>
+        <h1 id="auth-title">Connexion</h1>
+        <p>Accédez à votre espace selon votre profil: client, relais ou livreur.</p>
+      </div>
+      <div class="auth-card">
+        <form id="login-form" data-auth-form="login">
+          <h2>Connexion</h2>
           <label>Email <input name="email" type="email" required autocomplete="email"></label>
           <label>Mot de passe <input name="password" type="password" required autocomplete="current-password"></label>
           <button type="submit">Se connecter</button>
         </form>
 
-        <form id="register-form" class="mini-form">
-          <h3>Inscription</h3>
+        <form id="register-form" data-auth-form="register" hidden>
+          <h2>Créer mon compte client</h2>
           <label>Nom complet <input name="full_name" required autocomplete="name"></label>
           <label>Email <input name="email" type="email" required autocomplete="email"></label>
-          <label>Telephone <input name="phone" required autocomplete="tel" placeholder="+221..."></label>
+          <label>Téléphone <input name="phone" required autocomplete="tel" placeholder="+221..."></label>
           <label>Mot de passe <input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
-          <button type="submit">Creer mon compte</button>
+          <button type="submit">Créer le compte</button>
         </form>
+        <p class="form-message" id="auth-message"></p>
+      </div>
+    </section>
+
+    <section class="page" data-page="tracking" hidden>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Suivi public</p>
+          <h1>Où est mon colis ?</h1>
+        </div>
+      </div>
+      <form id="track-form" class="tool-card">
+        <label>Numéro de suivi <input name="tracking" placeholder="SC..." required></label>
+        <button type="submit">Rechercher</button>
+      </form>
+      <div id="tracking-card" class="result-card"></div>
+    </section>
+
+    <section class="page dashboard" data-page="dashboard" hidden>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" id="dashboard-role">Espace</p>
+          <h1 id="dashboard-title">Tableau de bord</h1>
+        </div>
+        <p id="account-status"></p>
       </div>
 
-      <form id="parcel-form" class="panel">
-        <h2>Nouveau colis</h2>
-        <fieldset>
-          <legend>Destinataire</legend>
-          <label>Nom complet <input name="recipient_full_name" required></label>
-          <label>Telephone <input name="recipient_phone" required placeholder="+221..."></label>
-          <label>Email <input name="recipient_email" type="email" required></label>
-        </fieldset>
-        <label>Type
-          <select name="type">
-            <option>STANDARD</option>
-            <option>FRAGILE</option>
-            <option>DOCUMENT</option>
-          </select>
-        </label>
-        <label>Poids kg <input id="weight" name="weight" type="number" step="0.1" min="0.1" value="1" required></label>
-        <label>Valeur XOF <input id="value" name="value" type="number" min="0" value="0"></label>
-        <label>Description <textarea name="description" rows="3"></textarea></label>
-        <button type="submit">Creer le colis</button>
-        <button type="button" id="pay-button" disabled>Paiement Wave / Orange Money</button>
-        <p id="create-result" class="result"></p>
-      </form>
+      <section class="dashboard-grid" data-dashboard="expeditor" hidden>
+        <form id="parcel-form" class="panel wide">
+          <h2>Nouveau colis</h2>
+          <div class="form-grid">
+            <label>Nom du destinataire <input name="recipient_full_name" required></label>
+            <label>Téléphone destinataire <input name="recipient_phone" required placeholder="+221..."></label>
+            <label>Email destinataire <input name="recipient_email" type="email" required></label>
+            <label>Type
+              <select name="type">
+                <option value="STANDARD">Standard</option>
+                <option value="FRAGILE">Fragile</option>
+                <option value="DOCUMENT">Document</option>
+              </select>
+            </label>
+            <label>Poids kg <input id="weight" name="weight" type="number" step="0.1" min="0.1" value="1" required></label>
+            <label>Valeur XOF <input id="value" name="value" type="number" min="0" value="0"></label>
+          </div>
+          <label>Description <textarea name="description" rows="3"></textarea></label>
+          <div class="inline-actions">
+            <button type="submit">Créer le colis</button>
+            <button type="button" id="pay-button" disabled>Payer</button>
+            <strong id="estimate">1 500 XOF</strong>
+          </div>
+          <p id="create-result" class="form-message"></p>
+        </form>
+        <section class="panel">
+          <h2>Mes colis</h2>
+          <div id="client-parcels" class="list"></div>
+        </section>
+      </section>
 
-      <form id="track-form" class="panel">
-        <h2>Suivi</h2>
-        <label>Numero de tracking <input name="tracking" placeholder="SC..." required></label>
-        <button type="submit">Verifier le statut</button>
-        <div id="tracking-card" class="tracking-card"></div>
-      </form>
+      <section class="dashboard-grid" data-dashboard="relay" hidden>
+        <form id="relay-form" class="panel">
+          <h2>Scan relais</h2>
+          <label>Numéro de suivi <input name="tracking_number" placeholder="SC..." required></label>
+          <label>PIN de retrait <input name="pin" inputmode="numeric" maxlength="8"></label>
+          <div class="inline-actions">
+            <button type="button" data-relay-action="deposit">Valider dépôt</button>
+            <button type="submit">Livrer avec PIN</button>
+          </div>
+          <p id="relay-message" class="form-message"></p>
+        </form>
+        <section class="panel">
+          <h2>Commissions</h2>
+          <strong id="commission-total" class="metric">0 XOF</strong>
+          <div id="commission-list" class="list"></div>
+        </section>
+      </section>
+
+      <section class="dashboard-grid" data-dashboard="courier" hidden>
+        <section class="panel wide">
+          <div class="inline-actions spaced">
+            <h2>Mes missions</h2>
+            <button id="load-missions" type="button">Actualiser</button>
+          </div>
+          <div id="missions" class="list"></div>
+          <p id="courier-message" class="form-message"></p>
+        </section>
+      </section>
     </section>
   </main>
 

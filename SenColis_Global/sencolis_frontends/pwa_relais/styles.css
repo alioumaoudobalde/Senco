@@ -1,28 +1,192 @@
+/* SenColis Relais PWA - App Specific Styles */
+
 :root {
-  --brand: #0e7c57;
-  --ink: #18211c;
-  --muted: #68756d;
-  --line: #dce7df;
-  --bg: #f5faf7;
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --app-name: "Point Relais";
 }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); }
-header { display: flex; justify-content: space-between; align-items: center; padding: 16px; background: var(--brand); color: white; }
-main { max-width: 720px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
-.panel, .actions, .scanner { background: white; border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
-.auth { display: grid; grid-template-columns: 1fr 1fr 120px 120px; gap: 12px; align-items: end; }
-label { display: grid; gap: 6px; color: var(--muted); font-weight: 700; font-size: 13px; }
-input { border: 1px solid var(--line); border-radius: 6px; padding: 12px; font: inherit; width: 100%; }
-button { border: 0; border-radius: 6px; background: var(--brand); color: white; padding: 13px 14px; font-weight: 800; }
-video { width: 100%; aspect-ratio: 16 / 9; background: #101714; border-radius: 6px; object-fit: cover; }
-.scan-actions { display: grid; grid-template-columns: 110px 1fr; gap: 10px; margin-top: 10px; }
-.actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-h1 { margin: 0 0 8px; font-size: 22px; }
-.amount { font-size: 34px; margin: 0; color: var(--brand); font-weight: 900; }
-.commission-item { border-top: 1px solid var(--line); padding: 10px 0; color: var(--muted); }
-#message { min-height: 22px; color: var(--muted); font-weight: 700; }
-.hint { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 13px; font-weight: 700; }
-@media (max-width: 620px) {
-  .auth, .actions, .scan-actions { grid-template-columns: 1fr; }
+
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 1rem;
+  padding-bottom: 4.5rem;
+}
+
+/* Header customization */
+.top-app-bar {
+  background: linear-gradient(135deg, var(--color-primary) 0%, #003a8a 100%);
+  color: white;
+}
+
+.top-app-bar-logo {
+  color: white;
+}
+
+.top-app-bar-title {
+  color: white;
+}
+
+/* Dashboard Section */
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: var(--spacing-lg);
+  align-items: end;
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.summary h1 {
+  margin: 0;
+  font-size: var(--font-size-3xl);
+}
+
+.summary .eyebrow {
+  color: var(--color-primary);
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  font-weight: var(--font-weight-bold);
+  margin: 0 0 var(--spacing-sm) 0;
+}
+
+.metric-card {
+  display: grid;
+  gap: var(--spacing-sm);
+  background: var(--color-bg-white);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
+}
+
+.metric-card small {
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xs);
+}
+
+.metric-card strong {
+  color: var(--color-primary);
+  font-size: var(--font-size-2xl);
+}
+
+/* Parcel Card */
+.parcel-card {
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+  padding: var(--spacing-lg);
+  display: grid;
+  gap: var(--spacing-md);
+  transition: box-shadow var(--transition-fast);
+}
+
+.parcel-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.parcel-card p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+/* Status Pill */
+.status-pill {
+  display: inline-flex;
+  width: fit-content;
+  border-radius: var(--radius-full);
+  background: #dcfce7;
+  color: #166534;
+  padding: var(--spacing-xs) var(--spacing-md);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.status-pill.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-pill.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* Auth Screen */
+.auth-screen {
+  min-height: calc(100vh - 8rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: var(--spacing-2xl);
+  align-items: center;
+}
+
+.auth-copy h1 {
+  margin: 0;
+  line-height: 1;
+  font-size: clamp(36px, 8vw, 64px);
+}
+
+.auth-copy p:not(.eyebrow) {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-relaxed);
+}
+
+.auth-copy .eyebrow {
+  color: var(--color-primary);
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  font-weight: var(--font-weight-bold);
+  margin: 0 0 var(--spacing-md) 0;
+}
+
+/* Network Status */
+.network {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  opacity: 0.9;
+}
+
+/* List */
+.list {
+  display: grid;
+  gap: var(--spacing-md);
+}
+
+.list-item {
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+  padding: var(--spacing-lg);
+  display: grid;
+  gap: var(--spacing-md);
+}
+
+/* Buttons */
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-md);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  main {
+    padding: var(--spacing-md);
+    padding-bottom: 5rem;
+  }
+
+  .auth-screen,
+  .summary {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-copy h1 {
+    font-size: 38px;
+  }
+
+  .actions {
+    grid-template-columns: 1fr;
+  }
 }

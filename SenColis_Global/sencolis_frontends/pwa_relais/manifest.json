@@ -1,12 +1,26 @@
 {
-  "name": "SenColis Relais",
-  "short_name": "Relais",
-  "start_url": "./index.html",
+  "name": "SenColis - Point Relais",
+  "short_name": "SenColis Relais",
+  "description": "Application PWA pour la gestion des points relais SenColis",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#f5faf7",
-  "theme_color": "#0e7c57",
+  "orientation": "portrait-primary",
+  "theme_color": "#0046ad",
+  "background_color": "#faf8ff",
+  "categories": ["logistics", "productivity"],
   "icons": [
-    { "src": "icon.svg", "sizes": "192x192", "type": "image/svg+xml" },
-    { "src": "icon.svg", "sizes": "512x512", "type": "image/svg+xml" }
+    {
+      "src": "../shared/assets/logo.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "../shared/assets/logo.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
   ]
 }

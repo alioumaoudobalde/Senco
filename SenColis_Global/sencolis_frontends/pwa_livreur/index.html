@@ -2,31 +2,67 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1f5f8b">
-  <title>SenColis Livreur</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0046ad">
+  <meta name="description" content="Application PWA pour les livreurs SenColis">
+  <title>SenColis - Livreur</title>
   <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="../shared/assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../shared/assets/logo.svg">
+  <!-- Design System -->
+  <link rel="stylesheet" href="../shared/styles/tokens.css">
+  <link rel="stylesheet" href="../shared/styles/base.css">
+  <link rel="stylesheet" href="../shared/styles/components.css">
+  <!-- App Styles -->
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header>
-    <strong>SenColis Livreur</strong>
-    <button id="locate">Localiser</button>
-  </header>
+  <div id="app-header"></div>
 
   <main>
-    <section class="panel">
-      <p class="hint">Demo: livreur@sencolis.test / Passer123!</p>
-      <label>Email <input id="email" type="email" autocomplete="email" value="livreur@sencolis.test"></label>
-      <label>Mot de passe <input id="password" type="password" autocomplete="current-password" value="Passer123!"></label>
-      <button id="login">Connexion</button>
-      <button id="load">Charger mes missions</button>
-      <p id="position"></p>
+    <section id="login-view" class="auth-screen">
+      <div class="auth-copy">
+        <p class="eyebrow">Application livreur</p>
+        <h1>Vos missions, votre position et vos validations dans une seule interface.</h1>
+        <p>Connectez-vous avec votre compte livreur pour accéder aux missions assignées.</p>
+      </div>
+      <form id="login-form" class="panel">
+        <h2>Connexion livreur</h2>
+        <label>Email <input name="email" type="email" autocomplete="email" required></label>
+        <label>Mot de passe <input name="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit">Se connecter</button>
+        <p id="login-message" class="message"></p>
+      </form>
     </section>
 
-    <section id="missions" class="missions"></section>
-    <p id="message"></p>
+    <section id="dashboard-view" hidden>
+      <section class="summary">
+        <div>
+          <p class="eyebrow">Session livreur</p>
+          <h1 id="courier-name">Missions</h1>
+        </div>
+        <div class="metric-card">
+          <small>Missions ouvertes</small>
+          <strong id="mission-count">0</strong>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Tournée</p>
+            <h2>Missions assignées</h2>
+          </div>
+          <button id="load" class="ghost" type="button">Actualiser</button>
+        </div>
+        <p id="position" class="position"></p>
+        <div id="missions" class="missions"></div>
+        <p id="message" class="message" role="status"></p>
+      </section>
+    </section>
   </main>
+
+  <div id="app-nav"></div>
 
   <script src="app.js" type="module"></script>
 </body>
